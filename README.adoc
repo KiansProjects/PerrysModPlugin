@@ -1,0 +1,76 @@
+= PerrysModPlugin
+:toc:
+
+Gradle plugin with the build setup shared by my Fabric mods for Minecraft 26.3.
+
+== What it does
+
+The plugin `space.perrys.mod` sets up everything a mod build has in common:
+
+* Fabric Loom with split client/common source sets, Minecraft, Fabric Loader and Fabric API
+* Java 25 toolchain, UTF-8 and a sources JAR
+* Data generation (client) and client game tests in `src/gametest`
+* Unit tests with JUnit and `fabric-loader-junit`
+* `fabric.mod.json` placeholders: `${version}`, `${minecraft_version}`, `${loader_version}`
+* Spotless with the Eclipse formatter config and import order from `src/main/resources/space/perrys/mod/`
+* A Maven publication of the mod JAR
+
+The versions of Minecraft, Fabric Loader and Fabric API are in `src/main/kotlin/PerrysMod.kt`.
+
+== Usage
+
+In the mod's `settings.gradle.kts`:
+
+[source,kotlin]
+----
+pluginManagement {
+    repositories {
+        maven("https://kiansprojects.github.io/PerrysModPlugin/")
+        maven("https://maven.fabricmc.net/") {
+            name = "Fabric"
+        }
+        gradlePluginPortal()
+    }
+}
+----
+
+In the mod's `build.gradle.kts`:
+
+[source,kotlin]
+----
+plugins {
+    id("space.perrys.mod") version "1.0.0"
+}
+----
+
+In the mod's `gradle.properties`:
+
+[source,properties]
+----
+modId=examplemod
+modVersion=1.0-SNAPSHOT
+
+# Optional, while the mod isn't updated to the versions of the plugin yet
+#minecraftVersion=26.3
+#loaderVersion=0.20.1
+#fabricVersion=0.166.2+26.3
+----
+
+== Developing
+
+To try changes in a mod before releasing them, build the mod against the local plugin:
+
+[source,bash]
+----
+./gradlew build --include-build ../PerrysModPlugin
+----
+
+== Releasing
+
+. Raise `version` in `build.gradle.kts` and commit.
+. Tag the commit with `v` and the version, e.g. `v1.0.1`, and push the tag.
+. The `Publish` workflow publishes the plugin to the `gh-pages` branch, which GitHub Pages serves as the Maven
+  repository.
+. Raise the plugin version in the mods.
+
+Dependencies of the plugin are pinned to exact versions, so a released version always builds the same.
