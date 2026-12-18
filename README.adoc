@@ -12,7 +12,7 @@ The plugin `space.perrys.mod` sets up everything a mod build has in common:
 * Data generation (client) and client game tests in `src/gametest`
 * Unit tests with JUnit and `fabric-loader-junit`
 * `fabric.mod.json` placeholders: `${version}`, `${minecraft_version}`, `${loader_version}`, `${core_version}`
-* PerrysCore, the shared library mod (from https://kiansprojects.github.io/PerrysCore/): the mod depends on it
+* PerrysCoreMod, the shared library mod (from https://kiansprojects.github.io/PerrysCoreMod/): the mod depends on it
   (add `"perryscore": ">=${core_version}"` to `depends` in `fabric.mod.json`), and its game test helpers
   (`GameTests`, `WikiScreenshots`) are on the classpath of `src/gametest` only
 * No xvfb from Loom on ci: its `xvfb-run` uses an 8-bit screen without OpenGL, so the mod's ci workflow runs
@@ -22,7 +22,7 @@ The plugin `space.perrys.mod` sets up everything a mod build has in common:
 * Spotless with the Eclipse formatter config and import order from `src/main/resources/space/perrys/mod/`
 * A Maven publication of the mod JAR
 
-The versions of Minecraft, Fabric Loader, Fabric API and PerrysCore are in `src/main/kotlin/PerrysMod.kt`.
+The versions of Minecraft, Fabric Loader, Fabric API and PerrysCoreMod are in `src/main/kotlin/PerrysMod.kt`.
 
 == Usage
 
@@ -46,7 +46,7 @@ In the mod's `build.gradle.kts`:
 [source,kotlin]
 ----
 plugins {
-    id("space.perrys.mod") version "1.2.0"
+    id("space.perrys.mod") version "1.3.0"
 }
 ----
 
@@ -61,7 +61,7 @@ modVersion=1.0-SNAPSHOT
 #minecraftVersion=26.3
 #loaderVersion=0.20.1
 #fabricVersion=0.166.2+26.3
-#perrysCoreVersion=1.0.0
+#perrysCoreVersion=1.0.1
 ----
 
 == Developing
@@ -73,7 +73,7 @@ To try changes in a mod before releasing them, build the mod against the local p
 ./gradlew build --include-build ../PerrysModPlugin
 ----
 
-The same works for changes in PerrysCore: `--include-build ../PerrysCore`.
+The same works for changes in PerrysCoreMod: `--include-build ../PerrysCoreMod`.
 
 == Releasing
 
