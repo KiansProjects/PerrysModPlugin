@@ -123,6 +123,12 @@ val wikiScreenshots = tasks.register<Copy>("wikiScreenshots") {
     into(layout.projectDirectory.dir("wiki"))
 }
 
+// On ci, Loom would wrap client runs in `xvfb-run` with its default 8-bit screen, where Minecraft finds no OpenGL
+// visual and hangs. The ci workflow starts xvfb with a 24-bit screen itself instead.
+tasks.withType<net.fabricmc.loom.task.AbstractRunTask>().configureEach {
+    useXvfb = false
+}
+
 tasks.named<JavaExec>("runClientGameTest") {
     doFirst {
         if (gradle.taskGraph.hasTask(wikiScreenshots.get())) {

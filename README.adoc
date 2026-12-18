@@ -15,6 +15,8 @@ The plugin `space.perrys.mod` sets up everything a mod build has in common:
 * PerrysCore, the shared library mod (from https://kiansprojects.github.io/PerrysCore/): the mod depends on it
   (add `"perryscore": ">=${core_version}"` to `depends` in `fabric.mod.json`), and its game test helpers
   (`GameTests`, `WikiScreenshots`) are on the classpath of `src/gametest` only
+* No xvfb from Loom on ci: its `xvfb-run` uses an 8-bit screen without OpenGL, so the mod's ci workflow runs
+  the client game tests in `xvfb-run --server-args="-screen 0 1920x1080x24"` itself
 * `./gradlew wikiScreenshots`: runs the client game tests with the wiki screenshots on and copies the screenshots
   named `wiki_*` to `wiki/`, without the prefix
 * Spotless with the Eclipse formatter config and import order from `src/main/resources/space/perrys/mod/`
@@ -44,7 +46,7 @@ In the mod's `build.gradle.kts`:
 [source,kotlin]
 ----
 plugins {
-    id("space.perrys.mod") version "1.1.0"
+    id("space.perrys.mod") version "1.2.0"
 }
 ----
 
