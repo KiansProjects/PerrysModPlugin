@@ -11,6 +11,11 @@ object PerrysMod {
     const val LOADER_VERSION = "0.20.1"
     const val FABRIC_VERSION = "0.166.2+26.3"
 
+    /** PerrysCore, the shared library mod every mod depends on (players install it too). */
+    const val CORE_MOD_ID = "perryscore"
+    const val CORE_VERSION = "1.0.0"
+    const val CORE_REPO = "https://kiansprojects.github.io/PerrysCore/"
+
     /** Text of a file in `src/main/resources/space/perrys/mod`. */
     fun resource(name: String): String =
         PerrysMod::class.java.getResource("/space/perrys/mod/$name")?.readText()

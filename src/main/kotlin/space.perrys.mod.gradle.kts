@@ -10,12 +10,23 @@ val modVersion = providers.gradleProperty("modVersion").get()
 val minecraftVersion = providers.gradleProperty("minecraftVersion").getOrElse(PerrysMod.MINECRAFT_VERSION)
 val loaderVersion = providers.gradleProperty("loaderVersion").getOrElse(PerrysMod.LOADER_VERSION)
 val fabricVersion = providers.gradleProperty("fabricVersion").getOrElse(PerrysMod.FABRIC_VERSION)
+val coreVersion = providers.gradleProperty("perrysCoreVersion").getOrElse(PerrysMod.CORE_VERSION)
+val isCore = modId == PerrysMod.CORE_MOD_ID
 
 version = modVersion
 group = PerrysMod.GROUP
 
 base {
     archivesName = project.name
+}
+
+repositories {
+    maven(PerrysMod.CORE_REPO) {
+        name = "PerrysCore"
+        content {
+            includeGroup(PerrysMod.GROUP)
+        }
+    }
 }
 
 loom {
@@ -49,6 +60,17 @@ dependencies {
     implementation("net.fabricmc.fabric-api:fabric-api:$fabricVersion")
 
     testImplementation("net.fabricmc:fabric-loader-junit:$loaderVersion")
+
+    if (!isCore) {
+        // `fabric.mod.json` of the mod depends on `"perryscore": ">=${core_version}"`.
+        implementation("${PerrysMod.GROUP}:PerrysCore:$coreVersion")
+        // The game test helpers of PerrysCore (GameTests, WikiScreenshots); not part of the mod.
+        "gametestImplementation"("${PerrysMod.GROUP}:PerrysCore:$coreVersion") {
+            capabilities {
+                requireCapability("${PerrysMod.GROUP}:PerrysCore-gametest")
+            }
+        }
+    }
 }
 
 tasks.test {
@@ -70,6 +92,7 @@ tasks.processResources {
         "version" to project.version,
         "minecraft_version" to minecraftVersion,
         "loader_version" to loaderVersion,
+        "core_version" to coreVersion,
     )
     inputs.properties(props)
     filteringCharset = "UTF-8"
@@ -83,6 +106,29 @@ tasks.jar {
     val archivesName = base.archivesName.get()
     from("LICENSE.txt") {
         rename { "LICENSE_$archivesName.txt" }
+    }
+}
+
+// ./gradlew wikiScreenshots: runs the client game tests with the wiki screenshots on (WikiScreenshots in PerrysCore)
+// and copies them to wiki/, without the `wiki_` prefix.
+val screenshots = layout.buildDirectory.dir("run/clientGameTest/screenshots")
+val wikiScreenshots = tasks.register<Copy>("wikiScreenshots") {
+    group = "documentation"
+    description = "Takes the wiki screenshots with the client game tests and copies them to wiki/."
+    dependsOn("runClientGameTest")
+    from(screenshots) {
+        include("*_wiki_*.png")
+    }
+    rename("""^.*?_wiki_(.*)$""", "$1")
+    into(layout.projectDirectory.dir("wiki"))
+}
+
+tasks.named<JavaExec>("runClientGameTest") {
+    doFirst {
+        if (gradle.taskGraph.hasTask(wikiScreenshots.get())) {
+            systemProperty("perrys.wikiScreenshots", "true")
+            delete(fileTree(screenshots) { include("*_wiki_*.png") })
+        }
     }
 }
 
