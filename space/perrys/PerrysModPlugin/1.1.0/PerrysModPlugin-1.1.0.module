@@ -1,0 +1,80 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "space.perrys",
+    "module": "PerrysModPlugin",
+    "version": "1.1.0",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.9.1"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.jvm.version": 25,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "files": [
+        {
+          "name": "PerrysModPlugin-1.1.0.jar",
+          "url": "PerrysModPlugin-1.1.0.jar",
+          "size": 389707,
+          "sha512": "126b9b8154e45579b325864359d6142e603d4dfb99c69a6098e7a03a58db65dbfac6c97b03ea6dae68fafc246495eac86661a2f8409aa78f0d7798af20415818",
+          "sha256": "b8428a705df565612038511778cc4683e2a58a0c0fe96e6298824d74917f467a",
+          "sha1": "72a19ea8a17666399ea9fa279a5203e3d3c89002",
+          "md5": "17c29d8e7c90eda4e64656df88374ac6"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.jvm.version": 25,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "dependencies": [
+        {
+          "group": "net.fabricmc.fabric-loom",
+          "module": "net.fabricmc.fabric-loom.gradle.plugin",
+          "version": {
+            "requires": "1.19.4"
+          }
+        },
+        {
+          "group": "com.diffplug.spotless",
+          "module": "spotless-plugin-gradle",
+          "version": {
+            "requires": "8.11.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "PerrysModPlugin-1.1.0.jar",
+          "url": "PerrysModPlugin-1.1.0.jar",
+          "size": 389707,
+          "sha512": "126b9b8154e45579b325864359d6142e603d4dfb99c69a6098e7a03a58db65dbfac6c97b03ea6dae68fafc246495eac86661a2f8409aa78f0d7798af20415818",
+          "sha256": "b8428a705df565612038511778cc4683e2a58a0c0fe96e6298824d74917f467a",
+          "sha1": "72a19ea8a17666399ea9fa279a5203e3d3c89002",
+          "md5": "17c29d8e7c90eda4e64656df88374ac6"
+        }
+      ]
+    }
+  ]
+}
